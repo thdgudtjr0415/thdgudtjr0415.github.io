@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects · 송형석 Song Hyung Seok</title>
+  <meta name="description" content="송형석 백엔드 개발자 프로젝트 - Rental Brain, Oops_Log, Fashion Manager">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="coords coords-tl">SHS · 2026 · PORTFOLIO · ARCHITECTURAL DRAFT</div>
+  <div class="coords coords-br">X:0000 / Y:0000</div>
+
+  <header>
+    <div class="logo">
+      Song Hyung Seok<span class="logo-sub">/ SHS-01</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-num="A-01" data-ko="홈" data-en="Home">홈</a></li>
+        <li><a href="about.html" data-num="A-02" data-ko="소개" data-en="About">소개</a></li>
+        <li><a href="projects.html" class="active" data-num="A-03" data-ko="프로젝트" data-en="Projects">프로젝트</a></li>
+        <li><a href="contact.html" data-num="A-04" data-ko="연락" data-en="Contact">연락</a></li>
+        <li class="lang-toggle">
+          <button data-lang="ko" class="active">KR</button>
+          <span style="color: var(--ink-muted); font-size: 10px;">/</span>
+          <button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="page-header">
+        <div class="page-header-label">A-03 / PROJECTS · 프로젝트</div>
+        <h1 class="page-title">
+          <span data-ko="구조로" data-en="Built">구조로</span>
+          <span class="italic" data-ko="지은" data-en="with">지은</span>
+          <span data-ko="결과물." data-en="structure.">결과물.</span>
+        </h1>
+        <p class="page-subtitle"
+           data-ko="데이터 흐름과 책임 경계를 명확히 설계한 프로젝트들. 각 프로젝트는 기능 구현을 넘어 구조적 문제를 해결한 기록입니다."
+           data-en="Projects with clearly designed data flows and responsibility boundaries. Each one is a record of solving structural problems beyond feature implementation.">
+          데이터 흐름과 책임 경계를 명확히 설계한 프로젝트들. 각 프로젝트는 기능 구현을 넘어 구조적 문제를 해결한 기록입니다.
+        </p>
+      </section>
+
+      <div class="projects-list">
+
+        <!-- PROJECT 01 : Rental Brain -->
+        <article class="project-item reveal">
+          <div class="project-meta">
+            <div class="project-num">P-01 / FINAL PROJECT</div>
+            <h2 class="project-title">Rental Brain</h2>
+            <p class="project-subtitle"
+               data-ko="장기 렌터카 운영 플랫폼. 고객 세그먼트 분석과 이탈 위험도 예측을 통해 운영 의사결정을 지원하는 백엔드 시스템."
+               data-en="Long-term car rental operations platform. A backend system supporting operational decisions through customer segment analysis and churn risk prediction.">
+              장기 렌터카 운영 플랫폼. 고객 세그먼트 분석과 이탈 위험도 예측을 통해 운영 의사결정을 지원하는 백엔드 시스템.
+            </p>
+            <div class="project-role" data-ko="팀장 · 백엔드" data-en="Team Lead · Backend">팀장 · 백엔드</div>
+            <div class="project-tags" style="margin-top: 24px;">
+              <span class="project-tag">Java 17</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">JPA</span>
+              <span class="project-tag">MyBatis</span>
+              <span class="project-tag">MariaDB</span>
+              <span class="project-tag">CQRS</span>
+              <span class="project-tag">Quartz</span>
+            </div>
+          </div>
+
+          <div class="project-content">
+            <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
+            <p data-ko="고객 세그먼트 분류, 이탈 위험도 계산, KPI 통계, 배치 처리 도메인 전반. 기준 시점 데이터를 일관되게 관리하는 구조 설계." data-en="Customer segment classification, churn risk calculation, KPI statistics, and batch processing. Designed a structure for consistent point-in-time data management.">
+              고객 세그먼트 분류, 이탈 위험도 계산, KPI 통계, 배치 처리 도메인 전반. 기준 시점 데이터를 일관되게 관리하는 구조 설계.
+            </p>
+
+            <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
+            <ul>
+              <li data-ko="조회(Query)와 변경(Command)을 분리한 CQRS 구조 도입으로 책임 경계 명확화" data-en="Introduced CQRS to separate queries from commands, clarifying responsibility boundaries">조회(Query)와 변경(Command)을 분리한 CQRS 구조 도입으로 책임 경계 명확화</li>
+              <li data-ko="Quartz 기반 배치 작업으로 세그먼트·이탈 지표의 스냅샷 데이터 일관성 확보" data-en="Ensured snapshot data consistency for segment and churn metrics via Quartz-based batch jobs">Quartz 기반 배치 작업으로 세그먼트·이탈 지표의 스냅샷 데이터 일관성 확보</li>
+              <li data-ko="N+1 문제를 MyBatis 기반 JOIN 쿼리 최적화로 해결" data-en="Resolved N+1 problems through MyBatis JOIN query optimization">N+1 문제를 MyBatis 기반 JOIN 쿼리 최적화로 해결</li>
+              <li data-ko="이력 관리 테이블 설계로 상태 변경 흐름을 추적 가능하게 구성" data-en="Designed history tables to make state change flow traceable">이력 관리 테이블 설계로 상태 변경 흐름을 추적 가능하게 구성</li>
+            </ul>
+
+            <h4 data-ko="성과" data-en="Impact">성과</h4>
+            <ul>
+              <li>
+                <span data-ko="쿼리 호출 수" data-en="Query calls">쿼리 호출 수</span>:
+                <span class="project-metric">35 → 7 queries (≈ 80% ↓)</span>
+              </li>
+              <li>
+                <span data-ko="응답 시간" data-en="Response time">응답 시간</span>:
+                <span class="project-metric">≈ 17.8% ↓</span>
+              </li>
+              <li data-ko="기준 시점 데이터 불일치 이슈 제거" data-en="Eliminated point-in-time data inconsistency issues">기준 시점 데이터 불일치 이슈 제거</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 : Oops_Log -->
+        <article class="project-item reveal">
+          <div class="project-meta">
+            <div class="project-num">P-02 / TEAM PROJECT</div>
+            <h2 class="project-title">Oops_Log</h2>
+            <p class="project-subtitle"
+               data-ko="감정 기록과 회고를 돕는 플랫폼. SSE 기반 실시간 피드백과 GitHub 기여 그래프 스타일의 감정 히트맵을 제공."
+               data-en="A platform for emotion logging and reflection. Provides SSE-based real-time feedback and a GitHub-contribution-style emotion heatmap.">
+              감정 기록과 회고를 돕는 플랫폼. SSE 기반 실시간 피드백과 GitHub 기여 그래프 스타일의 감정 히트맵을 제공.
+            </p>
+            <div class="project-role" data-ko="팀장 · 백엔드" data-en="Team Lead · Backend">팀장 · 백엔드</div>
+            <div class="project-tags" style="margin-top: 24px;">
+              <span class="project-tag">Java 17</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">JPA</span>
+              <span class="project-tag">SSE</span>
+              <span class="project-tag">MariaDB</span>
+            </div>
+          </div>
+
+          <div class="project-content">
+            <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
+            <p data-ko="감정 기록 도메인 설계 및 SSE 기반 실시간 알림 구현. GitHub 스타일 기여 그래프로 감정 패턴을 시각화하는 집계 로직 구성." data-en="Designed the emotion logging domain and implemented SSE-based real-time notifications. Built aggregation logic to visualize emotion patterns as a GitHub-style contribution graph.">
+              감정 기록 도메인 설계 및 SSE 기반 실시간 알림 구현. GitHub 스타일 기여 그래프로 감정 패턴을 시각화하는 집계 로직 구성.
+            </p>
+
+            <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
+            <ul>
+              <li data-ko="감정 상태와 변경 규칙을 먼저 정의한 뒤 도메인 엔티티 설계" data-en="Defined emotion states and change rules before designing domain entities">감정 상태와 변경 규칙을 먼저 정의한 뒤 도메인 엔티티 설계</li>
+              <li data-ko="Server-Sent Events로 실시간 피드백 스트림 구현" data-en="Implemented real-time feedback stream via Server-Sent Events">Server-Sent Events로 실시간 피드백 스트림 구현</li>
+              <li data-ko="일자별 집계 쿼리 설계로 기여 그래프 형태의 감정 히트맵 제공" data-en="Designed daily aggregation queries to provide a contribution-graph-style emotion heatmap">일자별 집계 쿼리 설계로 기여 그래프 형태의 감정 히트맵 제공</li>
+              <li data-ko="팀 일정과 요구사항 정의부터 배포까지 팀장 역할 수행" data-en="Led the team from requirements definition and scheduling through deployment">팀 일정과 요구사항 정의부터 배포까지 팀장 역할 수행</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 : Fashion Manager -->
+        <article class="project-item reveal">
+          <div class="project-meta">
+            <div class="project-num">P-03 / TEAM PROJECT</div>
+            <h2 class="project-title">Fashion Manager</h2>
+            <p class="project-subtitle"
+               data-ko="의류 매장 운영 관리 시스템. 재고와 매출 데이터를 기반으로 한 운영 대시보드와 멤버십 관리 기능 제공."
+               data-en="A clothing store operations management system. Provides an operations dashboard and membership management based on inventory and sales data.">
+              의류 매장 운영 관리 시스템. 재고와 매출 데이터를 기반으로 한 운영 대시보드와 멤버십 관리 기능 제공.
+            </p>
+            <div class="project-role" data-ko="팀원 · 백엔드" data-en="Team Member · Backend">팀원 · 백엔드</div>
+            <div class="project-tags" style="margin-top: 24px;">
+              <span class="project-tag">Java 17</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">JPA</span>
+              <span class="project-tag">MariaDB</span>
+              <span class="project-tag">Vue 3</span>
+            </div>
+          </div>
+
+          <div class="project-content">
+            <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
+            <p data-ko="재고·매출 집계 및 운영 통계 도메인. 매장 운영자가 의사결정에 활용할 수 있는 KPI 데이터 구조 설계." data-en="Inventory, sales aggregation, and operations statistics. Designed KPI data structures for store operators to use in decision-making.">
+              재고·매출 집계 및 운영 통계 도메인. 매장 운영자가 의사결정에 활용할 수 있는 KPI 데이터 구조 설계.
+            </p>
+
+            <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
+            <ul>
+              <li data-ko="재고·매출 KPI 쿼리 설계 및 운영 대시보드 API 구현" data-en="Designed inventory and sales KPI queries and implemented operations dashboard APIs">재고·매출 KPI 쿼리 설계 및 운영 대시보드 API 구현</li>
+              <li data-ko="팀 내 협업 기준과 커뮤니케이션 정리 역할 수행" data-en="Organized collaboration standards and communication within the team">팀 내 협업 기준과 커뮤니케이션 정리 역할 수행</li>
+              <li data-ko="요구사항 정의 단계에서 모호한 조건을 명확히 정리" data-en="Clarified ambiguous conditions during requirement definition">요구사항 정의 단계에서 모호한 조건을 명확히 정리</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <span>© 2026 SONG HYUNG SEOK</span>
+      <span data-ko="모든 권리 보유" data-en="ALL RIGHTS RESERVED">모든 권리 보유</span>
+    </div>
+    <div>
+      <span data-ko="도면 A-03 / 프로젝트" data-en="DRAWING A-03 / PROJECTS">도면 A-03 / 프로젝트</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
