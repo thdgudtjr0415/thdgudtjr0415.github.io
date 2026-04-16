@@ -332,7 +332,6 @@ main {
   width: 85%;
   height: 85%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.05);
 }
 
 .hero-visual-corner {
