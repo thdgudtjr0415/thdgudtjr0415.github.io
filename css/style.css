@@ -206,36 +206,30 @@ main {
   padding: 0 40px;
 }
 
-/* ========================================
-   Coordinates Display (decoration)
-   ======================================== */
-.coords {
-  position: fixed;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-muted);
-  letter-spacing: 1px;
-  z-index: 50;
-  pointer-events: none;
-}
-
-.coords-tl { top: 100px; left: 20px; writing-mode: vertical-rl; transform: rotate(180deg); }
-.coords-br { bottom: 40px; right: 20px; }
 
 /* ========================================
    Hero Section (Home)
    ======================================== */
 .hero {
-  min-height: calc(100vh - 80px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  padding: 40px 0;
+  grid-template-columns: 1.3fr 1fr 0.7fr;
+  gap: 40px;
+  align-items: stretch; /* 좌/중/우 높이를 동일하게 맞춤 */
+  padding: 120px 0;
+  min-height: 460px; /* 최소 높이를 지정하여 형태 유지 */
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 텍스트와 카드를 위아래로 끝단 정렬 */
 }
 
 .hero-content {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 위에는 제목, 아래에는 설명글로 배치하여 높이 확보 */
+  height: 100%;
 }
 
 .hero-label {
@@ -249,37 +243,28 @@ main {
   position: relative;
 }
 
-.hero-label::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 24px;
-  height: 1px;
-  background-color: var(--ink);
-}
-
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(48px, 7vw, 96px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -2px;
-  margin-bottom: 32px;
+  font-size: clamp(32px, 4.5vw, 56px); /* 기존 96px에서 대폭 축소 */
+  line-height: 1.1;
+  margin-bottom: 0px;
 }
 
 .hero-title .italic {
+  display: block;      /* 줄바꿈 적용 */
+  text-align: left;    /* 정렬은 다시 왼쪽으로 */
+  padding-left: 50%;  /* 왼쪽에서 80px만큼만 밀어내기 (수치 조절 가능) */
   font-style: italic;
   color: var(--accent);
 }
 
 .hero-tagline {
   font-family: var(--font-kr);
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 15px; /* 기존 18px에서 15px로 축소 */
+  line-height: 1.8;
   color: var(--ink-light);
-  max-width: 500px;
-  margin-bottom: 48px;
+  max-width: 440px;
+  margin-bottom: 0;
 }
 
 .hero-meta {
@@ -309,29 +294,39 @@ main {
 /* Hero visual / blueprint-style illustration */
 .hero-visual {
   position: relative;
-  aspect-ratio: 1;
-  max-width: 500px;
-  margin-left: auto;
+  width: 100%;
+  height: 100%;
+  max-height: 100%; /* 사진의 최대 높이를 제한 */
   border: 1px solid var(--ink);
   background-color: rgba(255, 255, 255, 0.3);
-  padding: 30px;
+  padding: 10px;
 }
 
 .hero-visual-inner {
   width: 100%;
-  height: 100%;
+  height: 100%; /* 점선 박스도 전체 높이 채움 */
   border: 1px dashed var(--line-strong);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0; /* 점선과 사진 사이 5px */
   overflow: hidden;
 }
 
 .hero-visual img {
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 사진이 긴 사각형 영역을 꽉 채우도록 설정 */
+  object-position: center top; /* 얼굴 위주로 보이게 조정 */
+}
+
+.hero-visual-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-info-card {
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line-strong);
 }
 
 .hero-visual-corner {
@@ -469,7 +464,6 @@ main {
   font-size: 16px;
   color: var(--ink-light);
   margin-top: 24px;
-  max-width: 600px;
   line-height: 1.7;
 }
 
@@ -961,7 +955,8 @@ footer .footer-left {
 .page-header-label { animation: fadeInUp 0.6s ease-out 0.1s both; }
 .page-title { animation: fadeInUp 0.6s ease-out 0.2s both; }
 .page-subtitle { animation: fadeInUp 0.6s ease-out 0.3s both; }
-
+/* 연락처쪽 카드 추가 */
+.hero-info-card { animation: fadeInUp 0.6s ease-out 0.35s both; }
 /* Reveal on scroll */
 .reveal {
   opacity: 0;
@@ -973,6 +968,7 @@ footer .footer-left {
   opacity: 1;
   transform: translateY(0);
 }
+
 
 /* ========================================
    Responsive
@@ -1070,4 +1066,86 @@ footer .footer-left {
     gap: 12px;
     text-align: center;
   }
+}
+
+/* 프로젝트 기간 스타일 추가 */
+.project-period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 1.5px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 도면 느낌을 주기 위해 앞에 작은 아이콘(기호)을 추가할 수도 있습니다 */
+.project-period::before {
+  content: 'DATE:';
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+/* 연락처 및 문서 수정 */
+.hero-info-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 20px;
+  height: 100%; /* 전체 높이 사용 */
+}
+
+.info-card-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-muted);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.info-card-row {
+  margin-bottom: 8px; /* 행 간격을 촘촘하게 하여 명세서 느낌 강조 */
+  padding-bottom: 6px;
+}
+
+.info-card-row .label {
+  font-size: 9px; /* 라벨 폰트 크기 미세 축소 */
+  color: var(--ink-muted);
+}
+
+.info-card-row .value, 
+.info-card-row .value a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: right;
+  word-break: break-all;
+}
+
+.info-card-row .value a:hover {
+  color: var(--accent);
+}
+
+.info-card-download {
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  background-color: var(--paper);
+  transition: all 0.3s;
+}
+
+.info-card-download:hover {
+  background-color: var(--accent);
+  color: #fff !important;
 }
