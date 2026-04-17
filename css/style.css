@@ -329,9 +329,9 @@ main {
 }
 
 .hero-visual img {
-  width: 85%;
-  height: 85%;
-  object-fit: cover;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
 }
 
 .hero-visual-corner {
