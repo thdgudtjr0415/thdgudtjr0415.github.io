@@ -121,39 +121,51 @@
             page.getAnnotations().then(function(annots) {
               if (myToken !== renderToken) return;
 
-              // 같은 URL로 걸린 링크 조각들(파워포인트 텍스트 런 분할)을
-              // 하나의 사각형으로 합쳐서 자연스러운 호버 영역을 만든다
-              var merged = {};
+              // 링크 조각(파워포인트 텍스트 런 분할)들을 사각형으로 변환
+              var rects = [];
               annots.forEach(function(a) {
                 if (a.subtype !== 'Link' || !a.url) return;
                 var rect = viewport.convertToViewportRectangle(a.rect);
-                var x0 = Math.min(rect[0], rect[2]);
-                var y0 = Math.min(rect[1], rect[3]);
-                var x1 = Math.max(rect[0], rect[2]);
-                var y1 = Math.max(rect[1], rect[3]);
-                if (!merged[a.url]) {
-                  merged[a.url] = { x0: x0, y0: y0, x1: x1, y1: y1 };
-                } else {
-                  var m = merged[a.url];
-                  m.x0 = Math.min(m.x0, x0);
-                  m.y0 = Math.min(m.y0, y0);
-                  m.x1 = Math.max(m.x1, x1);
-                  m.y1 = Math.max(m.y1, y1);
-                }
+                rects.push({
+                  url: a.url,
+                  x0: Math.min(rect[0], rect[2]),
+                  y0: Math.min(rect[1], rect[3]),
+                  x1: Math.max(rect[0], rect[2]),
+                  y1: Math.max(rect[1], rect[3])
+                });
               });
 
-              Object.keys(merged).forEach(function(url) {
-                var m = merged[url];
+              // 같은 줄 위에서 가깝게 붙어있는 조각들만 하나로 합치고,
+              // 같은 URL이라도 멀리 떨어진 요소(예: 아이콘)는 따로 둔다
+              rects.sort(function(a, b) { return a.y0 - b.y0 || a.x0 - b.x0; });
+              var groups = [];
+              rects.forEach(function(r) {
+                var g = groups[groups.length - 1];
+                if (g && g.url === r.url) {
+                  var sameLine = Math.abs(((g.y0 + g.y1) / 2) - ((r.y0 + r.y1) / 2)) < Math.max(g.y1 - g.y0, r.y1 - r.y0) * 0.7;
+                  var closeEnough = (r.x0 - g.x1) < Math.max(g.y1 - g.y0, r.y1 - r.y0) * 3;
+                  if (sameLine && closeEnough) {
+                    g.x0 = Math.min(g.x0, r.x0);
+                    g.y0 = Math.min(g.y0, r.y0);
+                    g.x1 = Math.max(g.x1, r.x1);
+                    g.y1 = Math.max(g.y1, r.y1);
+                    return;
+                  }
+                }
+                groups.push({ url: r.url, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 });
+              });
+
+              groups.forEach(function(g) {
                 var el = document.createElement('a');
-                el.href = url;
+                el.href = g.url;
                 el.target = '_blank';
                 el.rel = 'noopener';
                 el.className = 'pdfv-link';
-                el.style.left = m.x0 + 'px';
-                el.style.top = m.y0 + 'px';
-                el.style.width = (m.x1 - m.x0) + 'px';
-                el.style.height = (m.y1 - m.y0) + 'px';
-                el.setAttribute('aria-label', url);
+                el.style.left = g.x0 + 'px';
+                el.style.top = g.y0 + 'px';
+                el.style.width = (g.x1 - g.x0) + 'px';
+                el.style.height = (g.y1 - g.y0) + 'px';
+                el.setAttribute('aria-label', g.url);
                 linksLayer.appendChild(el);
               });
             });
