@@ -1149,3 +1149,169 @@ footer .footer-left {
   background-color: var(--accent);
   color: #fff !important;
 }
+
+/* ========================================
+   Portfolio Page (pdf.js Custom Viewer)
+   ======================================== */
+body.page-portfolio {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.page-portfolio footer { display: none; }
+body.page-portfolio .coords { display: none; }
+
+.portfolio-main {
+  padding-top: 80px;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.pdfv {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 80px);
+  height: calc(100dvh - 80px);
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pdfv-stage {
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.08);
+}
+
+.pdfv-stage canvas {
+  display: block;
+}
+
+.textLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  line-height: 1;
+  opacity: 1;
+}
+
+.textLayer span,
+.textLayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer ::selection {
+  background: rgba(184, 71, 47, 0.35);
+}
+
+.pdfv-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pdfv-link {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pdfv-link:hover {
+  border-color: var(--accent);
+  background-color: rgba(184, 71, 47, 0.12);
+}
+
+.pdfv-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--paper);
+  background-color: rgba(26, 26, 26, 0.55);
+  border: 1px solid rgba(244, 241, 234, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+.pdfv-arrow:hover,
+.pdfv-arrow:focus-visible {
+  opacity: 1;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pdfv-arrow-prev { left: 20px; }
+.pdfv-arrow-next { right: 20px; }
+
+.pdfv-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+}
+
+.pdfv-counter {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--paper);
+  background-color: rgba(26, 26, 26, 0.55);
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  padding: 5px 10px;
+}
+
+.pdfv-download {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--paper);
+  background-color: rgba(26, 26, 26, 0.55);
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  padding: 5px 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pdfv-download:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .pdfv-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+}

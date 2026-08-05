@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio · 송형석 Song Hyung Seok</title>
+  <meta name="description" content="송형석 백엔드 개발자 포트폴리오 - Rental Brain, Oops_Log, Fashion Manager">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    html, body {
+      overflow: hidden !important;
+      height: 100% !important;
+      max-height: 100% !important;
+    }
+  </style>
+</head>
+<body class="page-portfolio">
+
+  <header>
+    <div class="logo">
+      Song Hyung Seok<span class="logo-sub">/ SHS-01</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-num="A-01" data-ko="소개" data-en="About">소개</a></li>
+        <li><a href="projects.html" data-num="A-02" data-ko="프로젝트" data-en="Projects">프로젝트</a></li>
+        <li><a href="portfolio.html" class="active" data-num="A-03" data-ko="포트폴리오" data-en="Portfolio">포트폴리오</a></li>
+        <li><a href="https://thdgudtjr0415.github.io/tetris-game/" data-num="A-04" data-ko="게임" data-en="Game">게임</a></li>
+        <li class="lang-toggle">
+          <button data-lang="ko" class="active">KR</button>
+          <span style="color: var(--ink-muted); font-size: 10px;">/</span>
+          <button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="portfolio-main">
+    <div class="pdfv" id="pdfv">
+      <div class="pdfv-stage" id="pdfvStage">
+        <canvas id="pdfvCanvas"></canvas>
+        <div class="textLayer" id="pdfvText"></div>
+        <div class="pdfv-links" id="pdfvLinks"></div>
+      </div>
+
+      <button type="button" class="pdfv-arrow pdfv-arrow-prev" id="pdfvPrev" aria-label="이전 페이지">‹</button>
+      <button type="button" class="pdfv-arrow pdfv-arrow-next" id="pdfvNext" aria-label="다음 페이지">›</button>
+
+      <div class="pdfv-hud">
+        <span class="pdfv-counter"><span id="pdfvNum">1</span> / <span id="pdfvTotal">–</span></span>
+        <a href="portfolio.pdf" class="pdfv-download" download>PDF ↓</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    (function() {
+      if (typeof pdfjsLib === 'undefined') return;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      var stage = document.getElementById('pdfvStage');
+      var canvas = document.getElementById('pdfvCanvas');
+      var ctx = canvas.getContext('2d');
+      var textLayer = document.getElementById('pdfvText');
+      var linksLayer = document.getElementById('pdfvLinks');
+      var pdfv = document.getElementById('pdfv');
+      var numEl = document.getElementById('pdfvNum');
+      var totalEl = document.getElementById('pdfvTotal');
+      var prevBtn = document.getElementById('pdfvPrev');
+      var nextBtn = document.getElementById('pdfvNext');
+
+      var pdfDoc = null;
+      var current = 1;
+      var total = 0;
+      var renderToken = 0;
+      var pendingResize = null;
+
+      function renderPage(n) {
+        if (!pdfDoc || n < 1 || n > total) return;
+        current = n;
+        var myToken = ++renderToken;
+        numEl.textContent = String(current);
+
+        pdfDoc.getPage(n).then(function(page) {
+          if (myToken !== renderToken) return;
+
+          var cw = pdfv.clientWidth - 24;
+          var ch = pdfv.clientHeight - 24;
+          var baseViewport = page.getViewport({ scale: 1 });
+          var scale = Math.min(cw / baseViewport.width, ch / baseViewport.height);
+          var viewport = page.getViewport({ scale: scale });
+
+          var outputScale = window.devicePixelRatio || 1;
+          canvas.width = Math.floor(viewport.width * outputScale);
+          canvas.height = Math.floor(viewport.height * outputScale);
+          canvas.style.width = Math.floor(viewport.width) + 'px';
+          canvas.style.height = Math.floor(viewport.height) + 'px';
+          stage.style.width = Math.floor(viewport.width) + 'px';
+          stage.style.height = Math.floor(viewport.height) + 'px';
+          textLayer.style.width = Math.floor(viewport.width) + 'px';
+          textLayer.style.height = Math.floor(viewport.height) + 'px';
+          textLayer.innerHTML = '';
+          linksLayer.innerHTML = '';
+
+          var transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
+          page.render({ canvasContext: ctx, transform: transform, viewport: viewport }).promise.then(function() {
+            if (myToken !== renderToken) return;
+
+            page.getTextContent().then(function(textContent) {
+              if (myToken !== renderToken) return;
+              textLayer.style.setProperty('--scale-factor', viewport.scale);
+              pdfjsLib.renderTextLayer({
+                textContentSource: textContent,
+                container: textLayer,
+                viewport: viewport
+              });
+            });
+
+            page.getAnnotations().then(function(annots) {
+              if (myToken !== renderToken) return;
+
+              // 같은 URL로 걸린 링크 조각들(파워포인트 텍스트 런 분할)을
+              // 하나의 사각형으로 합쳐서 자연스러운 호버 영역을 만든다
+              var merged = {};
+              annots.forEach(function(a) {
+                if (a.subtype !== 'Link' || !a.url) return;
+                var rect = viewport.convertToViewportRectangle(a.rect);
+                var x0 = Math.min(rect[0], rect[2]);
+                var y0 = Math.min(rect[1], rect[3]);
+                var x1 = Math.max(rect[0], rect[2]);
+                var y1 = Math.max(rect[1], rect[3]);
+                if (!merged[a.url]) {
+                  merged[a.url] = { x0: x0, y0: y0, x1: x1, y1: y1 };
+                } else {
+                  var m = merged[a.url];
+                  m.x0 = Math.min(m.x0, x0);
+                  m.y0 = Math.min(m.y0, y0);
+                  m.x1 = Math.max(m.x1, x1);
+                  m.y1 = Math.max(m.y1, y1);
+                }
+              });
+
+              Object.keys(merged).forEach(function(url) {
+                var m = merged[url];
+                var el = document.createElement('a');
+                el.href = url;
+                el.target = '_blank';
+                el.rel = 'noopener';
+                el.className = 'pdfv-link';
+                el.style.left = m.x0 + 'px';
+                el.style.top = m.y0 + 'px';
+                el.style.width = (m.x1 - m.x0) + 'px';
+                el.style.height = (m.y1 - m.y0) + 'px';
+                el.setAttribute('aria-label', url);
+                linksLayer.appendChild(el);
+              });
+            });
+          });
+        });
+      }
+
+      function go(n) { renderPage(n); }
+
+      prevBtn.addEventListener('click', function() { go(current - 1); });
+      nextBtn.addEventListener('click', function() { go(current + 1); });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight') go(current + 1);
+        if (e.key === 'ArrowLeft') go(current - 1);
+      });
+
+      var touchStartX = null;
+      pdfv.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      pdfv.addEventListener('touchend', function(e) {
+        if (touchStartX === null) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 60) { dx < 0 ? go(current + 1) : go(current - 1); }
+        touchStartX = null;
+      }, { passive: true });
+
+      window.addEventListener('resize', function() {
+        window.clearTimeout(pendingResize);
+        pendingResize = window.setTimeout(function() { renderPage(current); }, 150);
+      });
+
+      pdfjsLib.getDocument('portfolio.pdf').promise.then(function(doc) {
+        pdfDoc = doc;
+        total = doc.numPages;
+        totalEl.textContent = String(total);
+        renderPage(1);
+      });
+    })();
+  </script>
+</body>
+</html>
