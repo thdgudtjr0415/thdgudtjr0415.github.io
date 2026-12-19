@@ -15,10 +15,9 @@
 
 ```
 .
-├── index.html         # Home (Hero + Philosophy)
-├── about.html         # Education, Experience, Tech Stack, Certificates
-├── projects.html      # Rental Brain, Oops_Log, Fashion Manager
-├── contact.html       # Contact info + PDF download
+├── index.html         # About (Hero, Identity, Tech Stack, Certificates, Education, Experience)
+├── projects.html      # Rental Brain, board-study, Oops_Log, Fashion Manager, HSSwitch
+├── portfolio.html     # PDF viewer (pdf.js)
 ├── css/
 │   └── style.css
 ├── js/
@@ -30,8 +29,7 @@
 
 ## Design Concept
 
-**Architectural Blueprint** — 건축 도면에서 영감을 받은 그리드 시스템과 섹션 넘버링.
-건축에서 백엔드 개발로 이어진 구조적 사고를 시각적으로 표현합니다.
+**Blueprint Grid** — 크림색 배경의 그리드 라인과 섹션 넘버링으로 구성한 디자인.
 
 ## License
 

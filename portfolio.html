@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio · 송형석 Song Hyung Seok</title>
-  <meta name="description" content="송형석 백엔드 개발자 포트폴리오 - Rental Brain, Oops_Log, Fashion Manager">
+  <meta name="description" content="송형석 백엔드 개발자 포트폴리오 - Rental Brain, board-study, Oops_Log, Fashion Manager">
   <link rel="stylesheet" href="css/style.css">
   <style>
     html, body {
@@ -37,10 +37,8 @@
 
   <main class="portfolio-main">
     <div class="pdfv" id="pdfv">
-      <div class="pdfv-stage" id="pdfvStage">
-        <canvas id="pdfvCanvas"></canvas>
-        <div class="textLayer" id="pdfvText"></div>
-        <div class="pdfv-links" id="pdfvLinks"></div>
+      <div class="pdfv-scroll" id="pdfvScroll" tabindex="0">
+        <div class="pdfv-spread" id="pdfvSpread"></div>
       </div>
 
       <button type="button" class="pdfv-arrow pdfv-arrow-prev" id="pdfvPrev" aria-label="이전 페이지">‹</button>
@@ -48,6 +46,7 @@
 
       <div class="pdfv-hud">
         <span class="pdfv-counter"><span id="pdfvNum">1</span> / <span id="pdfvTotal">–</span></span>
+        <button type="button" class="pdfv-download pdfv-zoom" id="pdfvZoom" aria-label="확대" aria-pressed="false">확대 +</button>
         <a href="portfolio.pdf" class="pdfv-download" download>PDF ↓</a>
       </div>
     </div>
@@ -60,148 +59,209 @@
       if (typeof pdfjsLib === 'undefined') return;
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-      var stage = document.getElementById('pdfvStage');
-      var canvas = document.getElementById('pdfvCanvas');
-      var ctx = canvas.getContext('2d');
-      var textLayer = document.getElementById('pdfvText');
-      var linksLayer = document.getElementById('pdfvLinks');
+      var TWO_UP_MIN = 1100;   // 이 폭 이상이면 2쪽씩 표시
+      var SINGLE_MAX = 1000;   // 1쪽씩 볼 때 최대 폭
+      var GAP = 16;            // 쪽 사이 간격과 바깥 여백
+      var ZOOM = 2;            // 휴대폰 확대 배율
+
       var pdfv = document.getElementById('pdfv');
+      var main = document.querySelector('.portfolio-main');
+      var header = document.querySelector('header');
+      var scroller = document.getElementById('pdfvScroll');
+      var spread = document.getElementById('pdfvSpread');
       var numEl = document.getElementById('pdfvNum');
       var totalEl = document.getElementById('pdfvTotal');
       var prevBtn = document.getElementById('pdfvPrev');
       var nextBtn = document.getElementById('pdfvNext');
+      var zoomBtn = document.getElementById('pdfvZoom');
 
       var pdfDoc = null;
       var current = 1;
       var total = 0;
+      var zoomed = false;
       var renderToken = 0;
       var pendingResize = null;
 
-      function renderPage(n) {
-        if (!pdfDoc || n < 1 || n > total) return;
-        current = n;
-        var myToken = ++renderToken;
-        numEl.textContent = String(current);
+      function isTwoUp() { return pdfv.clientWidth >= TWO_UP_MIN; }
 
-        pdfDoc.getPage(n).then(function(page) {
-          if (myToken !== renderToken) return;
+      // 2쪽 보기: 1 / 2-3 / 4-5 ... 로 묶는다
+      function pagesFor(n) {
+        if (!isTwoUp() || n === 1) return [n];
+        var first = n % 2 === 0 ? n : n - 1;
+        return first + 1 <= total ? [first, first + 1] : [first];
+      }
 
-          var cw = pdfv.clientWidth - 24;
-          var ch = pdfv.clientHeight - 24;
-          var baseViewport = page.getViewport({ scale: 1 });
-          var scale = Math.min(cw / baseViewport.width, ch / baseViewport.height);
-          var viewport = page.getViewport({ scale: scale });
+      function makeLayer(className) {
+        var el = document.createElement('div');
+        el.className = className;
+        return el;
+      }
 
-          var outputScale = window.devicePixelRatio || 1;
-          canvas.width = Math.floor(viewport.width * outputScale);
-          canvas.height = Math.floor(viewport.height * outputScale);
-          canvas.style.width = Math.floor(viewport.width) + 'px';
-          canvas.style.height = Math.floor(viewport.height) + 'px';
-          stage.style.width = Math.floor(viewport.width) + 'px';
-          stage.style.height = Math.floor(viewport.height) + 'px';
-          textLayer.style.width = Math.floor(viewport.width) + 'px';
-          textLayer.style.height = Math.floor(viewport.height) + 'px';
-          textLayer.innerHTML = '';
-          linksLayer.innerHTML = '';
-
-          var transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
-          page.render({ canvasContext: ctx, transform: transform, viewport: viewport }).promise.then(function() {
-            if (myToken !== renderToken) return;
-
-            page.getTextContent().then(function(textContent) {
-              if (myToken !== renderToken) return;
-              textLayer.style.setProperty('--scale-factor', viewport.scale);
-              pdfjsLib.renderTextLayer({
-                textContentSource: textContent,
-                container: textLayer,
-                viewport: viewport
-              });
-            });
-
-            page.getAnnotations().then(function(annots) {
-              if (myToken !== renderToken) return;
-
-              // 링크 조각(파워포인트 텍스트 런 분할)들을 사각형으로 변환
-              var rects = [];
-              annots.forEach(function(a) {
-                if (a.subtype !== 'Link' || !a.url) return;
-                var rect = viewport.convertToViewportRectangle(a.rect);
-                rects.push({
-                  url: a.url,
-                  x0: Math.min(rect[0], rect[2]),
-                  y0: Math.min(rect[1], rect[3]),
-                  x1: Math.max(rect[0], rect[2]),
-                  y1: Math.max(rect[1], rect[3])
-                });
-              });
-
-              // 같은 줄 위에서 가깝게 붙어있는 조각들만 하나로 합치고,
-              // 같은 URL이라도 멀리 떨어진 요소(예: 아이콘)는 따로 둔다
-              rects.sort(function(a, b) { return a.y0 - b.y0 || a.x0 - b.x0; });
-              var groups = [];
-              rects.forEach(function(r) {
-                var g = groups[groups.length - 1];
-                if (g && g.url === r.url) {
-                  var sameLine = Math.abs(((g.y0 + g.y1) / 2) - ((r.y0 + r.y1) / 2)) < Math.max(g.y1 - g.y0, r.y1 - r.y0) * 0.7;
-                  var closeEnough = (r.x0 - g.x1) < Math.max(g.y1 - g.y0, r.y1 - r.y0) * 3;
-                  if (sameLine && closeEnough) {
-                    g.x0 = Math.min(g.x0, r.x0);
-                    g.y0 = Math.min(g.y0, r.y0);
-                    g.x1 = Math.max(g.x1, r.x1);
-                    g.y1 = Math.max(g.y1, r.y1);
-                    return;
-                  }
-                }
-                groups.push({ url: r.url, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 });
-              });
-
-              groups.forEach(function(g) {
-                var el = document.createElement('a');
-                el.href = g.url;
-                el.target = '_blank';
-                el.rel = 'noopener';
-                el.className = 'pdfv-link';
-                el.style.left = g.x0 + 'px';
-                el.style.top = g.y0 + 'px';
-                el.style.width = (g.x1 - g.x0) + 'px';
-                el.style.height = (g.y1 - g.y0) + 'px';
-                el.setAttribute('aria-label', g.url);
-                linksLayer.appendChild(el);
-              });
-            });
+      function addLinks(annots, viewport, layer) {
+        // 링크 조각(파워포인트 텍스트 런 분할)들을 사각형으로 변환
+        var rects = [];
+        annots.forEach(function(a) {
+          if (a.subtype !== 'Link' || !a.url) return;
+          var rect = viewport.convertToViewportRectangle(a.rect);
+          rects.push({
+            url: a.url,
+            x0: Math.min(rect[0], rect[2]),
+            y0: Math.min(rect[1], rect[3]),
+            x1: Math.max(rect[0], rect[2]),
+            y1: Math.max(rect[1], rect[3])
           });
+        });
+
+        // 같은 줄 위에서 가깝게 붙어있는 조각들만 하나로 합치고,
+        // 같은 URL이라도 멀리 떨어진 요소(예: 아이콘)는 따로 둔다
+        rects.sort(function(a, b) { return a.y0 - b.y0 || a.x0 - b.x0; });
+        var groups = [];
+        rects.forEach(function(r) {
+          var g = groups[groups.length - 1];
+          if (g && g.url === r.url) {
+            var height = Math.max(g.y1 - g.y0, r.y1 - r.y0);
+            var sameLine = Math.abs(((g.y0 + g.y1) / 2) - ((r.y0 + r.y1) / 2)) < height * 0.7;
+            if (sameLine && (r.x0 - g.x1) < height * 3) {
+              g.x0 = Math.min(g.x0, r.x0);
+              g.y0 = Math.min(g.y0, r.y0);
+              g.x1 = Math.max(g.x1, r.x1);
+              g.y1 = Math.max(g.y1, r.y1);
+              return;
+            }
+          }
+          groups.push(r);
+        });
+
+        groups.forEach(function(g) {
+          var el = document.createElement('a');
+          el.href = g.url;
+          el.target = '_blank';
+          el.rel = 'noopener';
+          el.className = 'pdfv-link';
+          el.style.left = g.x0 + 'px';
+          el.style.top = g.y0 + 'px';
+          el.style.width = (g.x1 - g.x0) + 'px';
+          el.style.height = (g.y1 - g.y0) + 'px';
+          el.setAttribute('aria-label', g.url);
+          layer.appendChild(el);
         });
       }
 
-      function go(n) { renderPage(n); }
+      function buildPage(page, width, token) {
+        var viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+        var ratio = window.devicePixelRatio || 1;
+        var el = makeLayer('pdfv-page');
+        var canvas = document.createElement('canvas');
+        var text = makeLayer('textLayer');
+        var links = makeLayer('pdfv-links');
 
-      prevBtn.addEventListener('click', function() { go(current - 1); });
-      nextBtn.addEventListener('click', function() { go(current + 1); });
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        el.style.width = canvas.style.width = Math.floor(viewport.width) + 'px';
+        el.style.height = canvas.style.height = Math.floor(viewport.height) + 'px';
+        text.style.setProperty('--scale-factor', viewport.scale);
+        el.appendChild(canvas);
+        el.appendChild(text);
+        el.appendChild(links);
+
+        page.render({
+          canvasContext: canvas.getContext('2d'),
+          transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : null,
+          viewport: viewport
+        });
+        page.getTextContent().then(function(content) {
+          if (token !== renderToken) return;
+          pdfjsLib.renderTextLayer({ textContentSource: content, container: text, viewport: viewport });
+        });
+        page.getAnnotations().then(function(annots) {
+          if (token === renderToken) addLinks(annots, viewport, links);
+        });
+        return el;
+      }
+
+      function render(keepScroll) {
+        if (!pdfDoc) return;
+        var token = ++renderToken;
+        var twoUp = isTwoUp();
+        var pages = pagesFor(current);
+        var room = scroller.clientWidth - GAP * 2;
+        var width = twoUp ? (room - GAP) / 2 : Math.min(room, SINGLE_MAX);
+        if (zoomed) width *= ZOOM;
+
+        numEl.textContent = pages.join('–');
+        prevBtn.disabled = pages[0] === 1;
+        nextBtn.disabled = pages[pages.length - 1] === total;
+
+        Promise.all(pages.map(function(n) { return pdfDoc.getPage(n); })).then(function(loaded) {
+          if (token !== renderToken) return;
+          spread.replaceChildren.apply(spread, loaded.map(function(page) {
+            return buildPage(page, Math.floor(width), token);
+          }));
+          if (!keepScroll) scroller.scrollTo(0, 0);
+        });
+      }
+
+      function move(step) {
+        var pages = pagesFor(current);
+        var target = step > 0 ? pages[pages.length - 1] + 1 : pages[0] - 1;
+        if (!pdfDoc || target < 1 || target > total) return;
+        current = pagesFor(target)[0];
+        render();
+      }
+
+      function setZoom(on) {
+        zoomed = on;
+        zoomBtn.textContent = on ? '축소 −' : '확대 +';
+        zoomBtn.setAttribute('aria-label', on ? '축소' : '확대');
+        zoomBtn.setAttribute('aria-pressed', String(on));
+      }
+
+      // 휴대폰에서는 메뉴가 두 줄이 되므로 실제 높이에 맞춘다
+      function fitHeader() { main.style.paddingTop = header.offsetHeight + 'px'; }
+
+      prevBtn.addEventListener('click', function() { move(-1); });
+      nextBtn.addEventListener('click', function() { move(1); });
+      zoomBtn.addEventListener('click', function() { setZoom(!zoomed); render(); });
 
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowRight') go(current + 1);
-        if (e.key === 'ArrowLeft') go(current - 1);
+        if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
       });
 
-      var touchStartX = null;
-      pdfv.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-      pdfv.addEventListener('touchend', function(e) {
-        if (touchStartX === null) return;
-        var dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 60) { dx < 0 ? go(current + 1) : go(current - 1); }
-        touchStartX = null;
+      // 좌우로 밀어 쪽 넘기기 (확대 중이거나 두 손가락일 때는 화면 이동에 양보)
+      var touchStart = null;
+      scroller.addEventListener('touchstart', function(e) {
+        touchStart = e.touches.length === 1 && !zoomed ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      }, { passive: true });
+      scroller.addEventListener('touchend', function(e) {
+        if (!touchStart) return;
+        var dx = e.changedTouches[0].clientX - touchStart.x;
+        var dy = e.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
       }, { passive: true });
 
+      var lastWidth = 0;
       window.addEventListener('resize', function() {
         window.clearTimeout(pendingResize);
-        pendingResize = window.setTimeout(function() { renderPage(current); }, 150);
+        pendingResize = window.setTimeout(function() {
+          fitHeader();
+          if (pdfv.clientWidth === lastWidth) return;
+          lastWidth = pdfv.clientWidth;
+          if (lastWidth > 768) setZoom(false);
+          render(true);
+        }, 150);
       });
+
+      fitHeader();
+      lastWidth = pdfv.clientWidth;
+      scroller.focus({ preventScroll: true });
 
       pdfjsLib.getDocument('portfolio.pdf').promise.then(function(doc) {
         pdfDoc = doc;
         total = doc.numPages;
         totalEl.textContent = String(total);
-        renderPage(1);
+        render();
       });
     })();
   </script>

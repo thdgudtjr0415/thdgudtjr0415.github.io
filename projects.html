@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects · 송형석 Song Hyung Seok</title>
-  <meta name="description" content="송형석 백엔드 개발자 프로젝트 - Rental Brain, Oops_Log, Fashion Manager">
+  <meta name="description" content="송형석 백엔드 개발자 프로젝트 - Rental Brain, board-study, Oops_Log, Fashion Manager">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="coords coords-tl">SHS · 2026 · PORTFOLIO · ARCHITECTURAL DRAFT</div>
+  <div class="coords coords-tl">SHS · 2026 · PORTFOLIO</div>
 
   <header>
     <div class="logo">
@@ -34,7 +34,7 @@
     <div class="container">
 
       <section class="page-header">
-        <div class="page-header-label">A-03 / PROJECTS · 프로젝트</div>
+        <div class="page-header-label">A-02 / PROJECTS · 프로젝트</div>
         <h1 class="page-title">
           <span data-ko="구조를" data-en="Built">구조를</span>
           <span class="italic" data-ko="설계한" data-en="with">설계한</span>
@@ -55,11 +55,11 @@
             <div class="project-num">P-01 / FINAL PROJECT</div>
             <h2 class="project-title">Rental Brain</h2>
             <p class="project-subtitle"
-               data-ko="장기 렌터카 운영 플랫폼. 고객 세그먼트 분석과 이탈 위험도 예측을 통해 운영 의사결정을 지원하는 백엔드 시스템."
-               data-en="Long-term car rental operations platform. A backend system supporting operational decisions through customer segment analysis and churn risk prediction.">
-              장기 렌터카 운영 플랫폼. 고객 세그먼트 분석과 이탈 위험도 예측을 통해 운영 의사결정을 지원하는 백엔드 시스템.
+               data-ko="매일 06:00 배치로 고객 세그먼트를 계산·저장하는 B2B 렌탈 CRM. 고객 상태와 이탈 위험을 기준으로 운영 판단을 지원."
+               data-en="A B2B rental CRM that calculates and stores customer segments in a daily 06:00 batch, supporting operational decisions based on customer status and churn risk.">
+              매일 06:00 배치로 고객 세그먼트를 계산·저장하는 B2B 렌탈 CRM. 고객 상태와 이탈 위험을 기준으로 운영 판단을 지원.
             </p>
-            <div class="project-role" data-ko="팀장 · 백엔드" data-en="Team Lead · Backend">팀장 · 백엔드</div>
+            <div class="project-role" data-ko="6명 · 팀장 · 백엔드" data-en="Team of 6 · Team Lead · Backend">6명 · 팀장 · 백엔드</div>
             <div class="project-period" style="margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 1px;">
               2025.11.17 — 2026.01.09
             </div>
@@ -76,44 +76,107 @@
 
           <div class="project-content">
             <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
-            <p data-ko="고객 세그먼트 분류, 이탈 위험도 계산, KPI 통계, 배치 처리 도메인 전반. 기준 시점 데이터를 일관되게 관리하는 구조 설계." data-en="Customer segment classification, churn risk calculation, KPI statistics, and batch processing. Designed a structure for consistent point-in-time data management.">
-              고객 세그먼트 분류, 이탈 위험도 계산, KPI 통계, 배치 처리 도메인 전반. 기준 시점 데이터를 일관되게 관리하는 구조 설계.
+            <p data-ko="고객 세그먼트와 이탈 위험 판단 도메인. 고객 분석, 대시보드 고객 지표, 견적·상담·유입 채널 API." data-en="Customer segment and churn-risk domain. APIs for customer analytics, dashboard customer metrics, quotes, consultations, and acquisition channels.">
+              고객 세그먼트와 이탈 위험 판단 도메인. 고객 분석, 대시보드 고객 지표, 견적·상담·유입 채널 API.
             </p>
 
             <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
             <ul>
-              <li data-ko="조회(Query)와 변경(Command)을 분리한 CQRS 구조 도입으로 책임 경계 명확화" data-en="Introduced CQRS to separate queries from commands, clarifying responsibility boundaries">조회(Query)와 변경(Command)을 분리한 CQRS 구조 도입으로 책임 경계 명확화</li>
-              <li data-ko="Quartz 기반 배치 작업으로 세그먼트·이탈 지표의 스냅샷 데이터 일관성 확보" data-en="Ensured snapshot data consistency for segment and churn metrics via Quartz-based batch jobs">Quartz 기반 배치 작업으로 세그먼트·이탈 지표의 스냅샷 데이터 일관성 확보</li>
-              <li data-ko="N+1 문제를 MyBatis 기반 JOIN 쿼리 최적화로 해결" data-en="Resolved N+1 problems through MyBatis JOIN query optimization">N+1 문제를 MyBatis 기반 JOIN 쿼리 최적화로 해결</li>
-              <li data-ko="이력 관리 테이블 설계로 상태 변경 흐름을 추적 가능하게 구성" data-en="Designed history tables to make state change flow traceable">이력 관리 테이블 설계로 상태 변경 흐름을 추적 가능하게 구성</li>
+              <li data-ko="매일 06:00 Quartz 배치가 우선순위 7단계로 고객 상태를 계산하고, 변경 이력을 함께 저장하는 구조 설계" data-en="Designed a daily 06:00 Quartz batch that calculates customer status in 7 priority steps and stores the change history">매일 06:00 Quartz 배치가 우선순위 7단계로 고객 상태를 계산하고, 변경 이력을 함께 저장하는 구조 설계</li>
+              <li data-ko="변경(JPA)과 조회(MyBatis)를 분리하고, 화면은 저장된 값만 읽도록 구성" data-en="Separated commands (JPA) from queries (MyBatis) so screens only read stored values">변경(JPA)과 조회(MyBatis)를 분리하고, 화면은 저장된 값만 읽도록 구성</li>
+              <li data-ko="팀장으로서 &quot;남의 코드는 고치기 전에 먼저 알린다&quot;는 약속을 정해 병합 충돌을 줄임" data-en="As team lead, reduced merge conflicts by agreeing to notify teammates before changing their code">팀장으로서 &quot;남의 코드는 고치기 전에 먼저 알린다&quot;는 약속을 정해 병합 충돌을 줄임</li>
             </ul>
 
             <h4 data-ko="성과" data-en="Impact">성과</h4>
             <ul>
-              <li>
-                <span data-ko="쿼리 호출 수" data-en="Query calls">쿼리 호출 수</span>:
-                <span class="project-metric">35 → 7 queries (≈ 80% ↓)</span>
-              </li>
-              <li>
-                <span data-ko="응답 시간" data-en="Response time">응답 시간</span>:
-                <span class="project-metric">≈ 17.8% ↓</span>
-              </li>
-              <li data-ko="기준 시점 데이터 불일치 이슈 제거" data-en="Eliminated point-in-time data inconsistency issues">기준 시점 데이터 불일치 이슈 제거</li>
+              <li data-ko="이탈 위험↔일반 상태가 매일 왕복하던 문제 수정: 배치 6번 연속 실행 시 상태 변경 6번 → 1번 (종료 후 개선, 복사한 DB에서 SQL로 재현)" data-en="Fixed customers bouncing daily between churn-risk and normal: 6 → 1 status changes over 6 consecutive batch runs (post-project work, reproduced in SQL on a copied DB)">이탈 위험↔일반 상태가 매일 왕복하던 문제 수정: 배치 6번 연속 실행 시 상태 변경 6번 → 1번 (종료 후 개선, 복사한 DB에서 SQL로 재현)</li>
+              <li data-ko="평균 거래금액 집계에서 합계가 빠져 있던 오류 수정 (종료 후 개선)" data-en="Fixed an average transaction amount query that was missing its sum (post-project work)">평균 거래금액 집계에서 합계가 빠져 있던 오류 수정 (종료 후 개선)</li>
+              <li data-ko="세그먼트 카드 7장의 DB 조회 35회 → 7회" data-en="Cut DB queries for 7 segment cards from 35 to 7">세그먼트 카드 7장의 DB 조회 35회 → 7회</li>
+              <li data-ko="다시 측정한 결과 고객 1천 명 이상에 사용자 50~100명이 몰릴 때만 p95가 14~39% 감소. 중앙값은 5~15% 증가, 처리량은 거의 그대로 (로컬 PC)" data-en="On re-measurement, p95 fell 14–39% only with 1,000+ customers and 50–100 concurrent users; the median rose 5–15% and throughput was nearly unchanged (local PC)">다시 측정한 결과 고객 1천 명 이상에 사용자 50~100명이 몰릴 때만 p95가 14~39% 감소. 중앙값은 5~15% 증가, 처리량은 거의 그대로 (로컬 PC)</li>
+            </ul>
+
+            <h4 data-ko="AI 활용" data-en="Use of AI">AI 활용</h4>
+            <p data-ko="배치 코드는 ChatGPT, 종료 후 성능 측정과 코드 재검토는 Claude의 도움을 받음. 우선순위 기준과 구현 지시는 직접 정함." data-en="Batch code was written with help from ChatGPT; post-project measurement and code review with Claude. I set the priority rules and implementation direction myself.">
+              배치 코드는 ChatGPT, 종료 후 성능 측정과 코드 재검토는 Claude의 도움을 받음. 우선순위 기준과 구현 지시는 직접 정함.
+            </p>
+
+            <h4 data-ko="저장소" data-en="Repository">저장소</h4>
+            <ul>
+              <li><span data-ko="팀 원본" data-en="Team original">팀 원본</span>: <a href="https://github.com/thdgudtjr0415/DevOops-Rental-Brain-Backend" target="_blank" rel="noopener">github.com/thdgudtjr0415/DevOops-Rental-Brain-Backend ↗</a></li>
+              <li><span data-ko="종료 후 개선" data-en="Post-project work">종료 후 개선</span>: <a href="https://github.com/thdgudtjr0415/Rental_Brain" target="_blank" rel="noopener">github.com/thdgudtjr0415/Rental_Brain ↗</a></li>
             </ul>
           </div>
         </article>
 
-        <!-- PROJECT 02 : Oops_Log -->
+        <!-- PROJECT 02 : board-study -->
         <article class="project-item reveal">
           <div class="project-meta">
-            <div class="project-num">P-02 / TEAM PROJECT</div>
+            <div class="project-num">P-02 / PERSONAL PROJECT</div>
+            <h2 class="project-title">board-study</h2>
+            <p class="project-subtitle"
+               data-ko="혼자 만들고 Docker로 실행·복구까지 해 본 게시판. 개인 학습 프로젝트."
+               data-en="A bulletin board I built alone and ran, backed up, and restored with Docker. A personal study project.">
+              혼자 만들고 Docker로 실행·복구까지 해 본 게시판. 개인 학습 프로젝트.
+            </p>
+            <div class="project-role" data-ko="1명 · 개인 프로젝트" data-en="Solo Project">1명 · 개인 프로젝트</div>
+            <div class="project-period" style="margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 1px;">
+              2026.10 — <span data-ko="현재" data-en="Present">현재</span>
+            </div>
+            <div class="project-tags" style="margin-top: 24px;">
+              <span class="project-tag">Java 17</span>
+              <span class="project-tag">Spring Boot</span>
+              <span class="project-tag">Spring Security</span>
+              <span class="project-tag">JWT</span>
+              <span class="project-tag">JPA</span>
+              <span class="project-tag">MyBatis</span>
+              <span class="project-tag">MariaDB</span>
+              <span class="project-tag">Vue 3</span>
+              <span class="project-tag">Docker Compose</span>
+            </div>
+          </div>
+
+          <div class="project-content">
+            <h4 data-ko="구현 범위" data-en="Scope">구현 범위</h4>
+            <p data-ko="로그인, 글 작성·조회·수정·삭제, 페이지 나누기, 조회수, 이미지 업로드까지 전체 직접 개발." data-en="Built everything alone: login, post CRUD, pagination, view counts, and image upload.">
+              로그인, 글 작성·조회·수정·삭제, 페이지 나누기, 조회수, 이미지 업로드까지 전체 직접 개발.
+            </p>
+
+            <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
+            <ul>
+              <li data-ko="BCrypt·JWT 로그인 구현, 로그인 안 함(401)과 남의 글(403)을 구분하고 MockMvc로 테스트" data-en="Implemented BCrypt/JWT login, distinguished unauthenticated (401) from not-the-author (403), and tested with MockMvc">BCrypt·JWT 로그인 구현, 로그인 안 함(401)과 남의 글(403)을 구분하고 MockMvc로 테스트</li>
+              <li data-ko="조회수를 DB에서 한 번에 증가시키고 100개 스레드 동시 조회로 테스트" data-en="Incremented view counts atomically in the DB and tested with 100 concurrent threads">조회수를 DB에서 한 번에 증가시키고 100개 스레드 동시 조회로 테스트</li>
+              <li data-ko="Docker Compose로 백엔드와 DB를 실행하고, healthcheck와 depends_on으로 실행 순서 문제 해결" data-en="Ran the backend and DB with Docker Compose, fixing startup order with healthcheck and depends_on">Docker Compose로 백엔드와 DB를 실행하고, healthcheck와 depends_on으로 실행 순서 문제 해결</li>
+              <li data-ko="글 삭제 상황을 만들어 mariadb-dump 백업으로 복구 연습" data-en="Practiced restoring deleted posts from a mariadb-dump backup">글 삭제 상황을 만들어 mariadb-dump 백업으로 복구 연습</li>
+            </ul>
+
+            <h4 data-ko="한계" data-en="Limits">한계</h4>
+            <p data-ko="내 PC에서 한 연습이며, 서버 배포나 실사용 운영은 아님." data-en="Practiced on my own PC; not deployed to a server or run for real users.">
+              내 PC에서 한 연습이며, 서버 배포나 실사용 운영은 아님.
+            </p>
+
+            <h4 data-ko="AI 활용" data-en="Use of AI">AI 활용</h4>
+            <p data-ko="백엔드 코드는 직접 작성하고 AI는 코드를 점검하는 튜터로 사용. 화면 CSS와 README는 AI의 도움을 받음." data-en="I wrote the backend code myself and used AI as a tutor to check it. The UI CSS and README were written with AI help.">
+              백엔드 코드는 직접 작성하고 AI는 코드를 점검하는 튜터로 사용. 화면 CSS와 README는 AI의 도움을 받음.
+            </p>
+
+            <h4 data-ko="저장소" data-en="Repository">저장소</h4>
+            <ul>
+              <li><a href="https://github.com/thdgudtjr0415/board-study" target="_blank" rel="noopener">github.com/thdgudtjr0415/board-study ↗</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 : Oops_Log -->
+        <article class="project-item reveal">
+          <div class="project-meta">
+            <div class="project-num">P-03 / TEAM PROJECT</div>
             <h2 class="project-title">Oops_Log</h2>
             <p class="project-subtitle"
               data-ko="사용자가 일상 속 실수(Oops)와 성취(Ooh)를 기록하고 태그 기반으로 관리하는 커뮤니티형 기록 서비스."
               data-en="A community-based recording service where users log daily mistakes (Oops) and achievements (Ooh) with tag-based management.">
               사용자가 일상 속 실수(Oops)와 성취(Ooh)를 기록하고 태그 기반으로 관리하는 커뮤니티형 기록 서비스.
             </p>
-            <div class="project-role" data-ko="팀장 · 백엔드" data-en="Team Lead · Backend">팀장 · 백엔드</div>
+            <div class="project-role" data-ko="5명 · 팀장 · 백엔드" data-en="Team of 5 · Team Lead · Backend">5명 · 팀장 · 백엔드</div>
             <div class="project-period" style="margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 1px;">
               2025.11.07 — 2025.11.14
             </div>
@@ -124,44 +187,52 @@
               <span class="project-tag">MyBatis</span>
               <span class="project-tag">MariaDB</span>
               <span class="project-tag">Vue 3</span>
-              <span class="project-tag">SSE</span>
             </div>
           </div>
 
           <div class="project-content">
             <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
-            <p data-ko="감정 기록(Oops/Ooh) 및 공지사항 도메인 설계. 서비스 컨셉 및 핵심 도메인 기획을 주도하며 데이터 구조화 수행." 
-              data-en="Designed the emotion logging (Oops/Ooh) and announcement domains. Led service concept and core domain planning with data structuring.">
-              감정 기록(Oops/Ooh) 및 공지사항 도메인 설계. 서비스 컨셉 및 핵심 도메인 기획을 주도하며 데이터 구조화 수행.
+            <p data-ko="감정 기록(Oops/Ooh)과 공지사항 도메인. 백엔드 API와 Vue 화면 개발." data-en="Emotion logging (Oops/Ooh) and announcement domains, covering backend APIs and Vue screens.">
+              감정 기록(Oops/Ooh)과 공지사항 도메인. 백엔드 API와 Vue 화면 개발.
             </p>
 
             <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
             <ul>
-              <li data-ko="조회(MyBatis)와 변경(JPA) 책임을 분리하여 데이터 처리 효율성 및 정합성 확보" 
-                  data-en="Separated Query (MyBatis) and Command (JPA) responsibilities for data efficiency and integrity">조회(MyBatis)와 변경(JPA) 책임을 분리하여 데이터 처리 효율성 및 정합성 확보</li>
-              <li data-ko="Server-Sent Events(SSE)를 활용한 실시간 피드백 알림 기능 구현" 
-                  data-en="Implemented real-time feedback notifications using Server-Sent Events (SSE)">Server-Sent Events(SSE)를 활용한 실시간 피드백 알림 기능 구현</li>
-              <li data-ko="사용자 기록 흐름 관리를 위한 게시물 및 공지사항 API 백엔드·프론트 연동 개발" 
-                  data-en="Developed backend and frontend integration for post and announcement APIs to manage user logs">사용자 기록 흐름 관리를 위한 게시물 및 공지사항 API 백엔드·프론트 연동 개발</li>
-              <li data-ko="GitHub 기여 그래프 스타일의 감정 히트맵 시각화를 위한 일자별 집계 로직 설계" 
-                  data-en="Designed daily aggregation logic for visualizing emotion heatmaps in a GitHub-style contribution graph">GitHub 기여 그래프 스타일의 감정 히트맵 시각화를 위한 일자별 집계 로직 설계</li>
-              <li data-ko="팀 일정 관리 및 요구사항 정의부터 배포까지 팀장 역할 수행" 
-                  data-en="Acted as team lead, managing schedules and definitions from requirements to deployment">팀 일정 관리 및 요구사항 정의부터 배포까지 팀장 역할 수행</li>
+              <li data-ko="기록·공지사항 API와 작성 화면 개발 (변경은 JPA, 조회는 MyBatis)" data-en="Built record and announcement APIs and their forms (JPA for commands, MyBatis for queries)">기록·공지사항 API와 작성 화면 개발 (변경은 JPA, 조회는 MyBatis)</li>
+              <li data-ko="팀원이 만든 AI 분석 기능을 작성 화면에 연결해 분석 결과를 기록과 함께 저장" data-en="Connected a teammate&#x27;s AI analysis feature to the form and saved its results with each record">팀원이 만든 AI 분석 기능을 작성 화면에 연결해 분석 결과를 기록과 함께 저장</li>
+              <li data-ko="팀장으로서 의견이 갈린 태그 방식을 회의에서 정리해 태그 유형과 개수 제한(3개)을 ERD에 반영" data-en="As team lead, settled differing opinions on tagging and reflected tag types and a 3-tag limit in the ERD">팀장으로서 의견이 갈린 태그 방식을 회의에서 정리해 태그 유형과 개수 제한(3개)을 ERD에 반영</li>
+            </ul>
+
+            <h4 data-ko="종료 후 개선" data-en="Post-project Fix">종료 후 개선</h4>
+            <ul>
+              <li data-ko="비공개 글이 API로는 로그인 없이 조회되던 버그를 재현하고 수정" data-en="Reproduced and fixed a bug that exposed private posts through the API without login">비공개 글이 API로는 로그인 없이 조회되던 버그를 재현하고 수정</li>
+              <li data-ko="로그인 없이 조회되는 목록 22건 → 18건(비공개 0건), 비공개 글 상세 200 → 404" data-en="Posts listed without login: 22 → 18 (0 private); private post detail: 200 → 404">로그인 없이 조회되는 목록 22건 → 18건(비공개 0건), 비공개 글 상세 200 → 404</li>
+            </ul>
+
+            <h4 data-ko="AI 활용" data-en="Use of AI">AI 활용</h4>
+            <p data-ko="버그의 원인과 수정 방향을 찾을 때 Claude의 도움을 받음." data-en="Claude helped with finding the cause of the bug and how to fix it.">
+              버그의 원인과 수정 방향을 찾을 때 Claude의 도움을 받음.
+            </p>
+
+            <h4 data-ko="저장소" data-en="Repository">저장소</h4>
+            <ul>
+              <li><span data-ko="팀 원본" data-en="Team original">팀 원본</span>: <a href="https://github.com/thdgudtjr0415/be19-4th-DevOops-Oops_Log" target="_blank" rel="noopener">github.com/thdgudtjr0415/be19-4th-DevOops-Oops_Log ↗</a></li>
+              <li><span data-ko="종료 후 개선" data-en="Post-project work">종료 후 개선</span>: <a href="https://github.com/thdgudtjr0415/Oops_Log" target="_blank" rel="noopener">github.com/thdgudtjr0415/Oops_Log ↗</a></li>
             </ul>
           </div>
         </article>
 
-        <!-- PROJECT 03 : Fashion Manager -->
+        <!-- PROJECT 04 : Fashion Manager -->
         <article class="project-item reveal">
           <div class="project-meta">
-            <div class="project-num">P-03 / TEAM PROJECT</div>
+            <div class="project-num">P-04 / TEAM PROJECT</div>
             <h2 class="project-title">Fashion Manager</h2>
             <p class="project-subtitle"
               data-ko="패션 콘텐츠 리뷰·멘토링·인플루언서 운영 흐름을 도메인 단위로 분리한 MSA 기반 커뮤니티 플랫폼."
               data-en="An MSA-based community platform that separates fashion content reviews, mentoring, and influencer operation flows into domain units.">
               패션 콘텐츠 리뷰·멘토링·인플루언서 운영 흐름을 도메인 단위로 분리한 MSA 기반 커뮤니티 플랫폼.
             </p>
-            <div class="project-role" data-ko="팀원 · 백엔드" data-en="Team Member · Backend">팀원 · 백엔드</div>
+            <div class="project-role" data-ko="5명 · 팀원 · 백엔드" data-en="Team of 5 · Member · Backend">5명 · 팀원 · 백엔드</div>
             <div class="project-period" style="margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 1px;">
               2025.09.22 — 2025.10.29
             </div>
@@ -172,35 +243,35 @@
               <span class="project-tag">MyBatis</span>
               <span class="project-tag">MariaDB</span>
               <span class="project-tag">Vue 3</span>
-              <span class="project-tag">Eureka</span>
+              <span class="project-tag">MSA</span>
             </div>
           </div>
 
           <div class="project-content">
             <h4 data-ko="담당 도메인" data-en="Owned Domain">담당 도메인</h4>
-            <p data-ko="인플루언서 페이지 조회 및 상세 도메인. 크리에이터 참여 흐름을 구성하고 프론트·백엔드 연동을 통한 운영 기능 구현." 
-              data-en="Influencer page lookup and detail domain. Configured creator participation flows and implemented operational functions through front/back-end integration.">
-              인플루언서 페이지 조회 및 상세 도메인. 크리에이터 참여 흐름을 구성하고 프론트·백엔드 연동을 통한 운영 기능 구현.
+            <p data-ko="인플루언서 신청·페이지, 멘티 신청 도메인. Gateway·Eureka·인증은 팀원 담당." data-en="Influencer application and page, and mentee application domains. Gateway, Eureka, and authentication were handled by teammates.">
+              인플루언서 신청·페이지, 멘티 신청 도메인. Gateway·Eureka·인증은 팀원 담당.
             </p>
 
             <h4 data-ko="주요 기여" data-en="Key Contributions">주요 기여</h4>
             <ul>
-              <li data-ko="인플루언서 콘텐츠 관리를 위한 조회 및 상세 화면 API 연동" 
-                  data-en="Integrated APIs for influencer content management and detail screens">인플루언서 콘텐츠 관리를 위한 조회 및 상세 화면 API 연동</li>
-              <li data-ko="이미지 업로드 기능을 포함한 인플루언서 등록·수정·삭제 API 구현" 
-                  data-en="Implemented influencer registration, edit, and delete APIs including image upload">이미지 업로드 기능을 포함한 인플루언서 등록·수정·삭제 API 구현</li>
-              <li data-ko="MSA 환경에서 서비스 책임 경계를 고려한 조회(MyBatis) / 변경(JPA) 구조 설계" 
-                  data-en="Designed Query(MyBatis)/Command(JPA) structures considering service boundaries in MSA">MSA 환경에서 서비스 책임 경계를 고려한 조회(MyBatis) / 변경(JPA) 구조 설계</li>
-              <li data-ko="프론트엔드 화면 데이터 바인딩을 위한 DTO 기반 응답 구조 설계" 
-                  data-en="Designed DTO-based response structures for frontend data binding">프론트엔드 화면 데이터 바인딩을 위한 DTO 기반 응답 구조 설계</li>
+              <li data-ko="인플루언서 신청·페이지, 멘티 신청의 조회·등록·수정·삭제 API 구현 (변경은 JPA, 조회는 MyBatis)" data-en="Implemented CRUD APIs for influencer applications and pages and mentee applications (JPA for commands, MyBatis for queries)">인플루언서 신청·페이지, 멘티 신청의 조회·등록·수정·삭제 API 구현 (변경은 JPA, 조회는 MyBatis)</li>
+              <li data-ko="이미지 업로드 연동, 페이지네이션, 예외 처리 구현" data-en="Implemented image upload integration, pagination, and exception handling">이미지 업로드 연동, 페이지네이션, 예외 처리 구현</li>
+              <li data-ko="인플루언서 목록·프로필 화면을 Vue로 개발" data-en="Built the influencer list and profile screens in Vue">인플루언서 목록·프로필 화면을 Vue로 개발</li>
+              <li data-ko="서비스 테스트(JUnit) 12건과 Postman 요청 15개 작성" data-en="Wrote 12 service tests (JUnit) and 15 Postman requests">서비스 테스트(JUnit) 12건과 Postman 요청 15개 작성</li>
+            </ul>
+
+            <h4 data-ko="저장소" data-en="Repository">저장소</h4>
+            <ul>
+              <li><a href="https://github.com/thdgudtjr0415/Fashion-manager2" target="_blank" rel="noopener">github.com/thdgudtjr0415/Fashion-manager2 ↗</a></li>
             </ul>
           </div>
         </article>
 
-        <!-- PROJECT 04 : HSSwitch -->
+        <!-- PROJECT 05 : HSSwitch -->
         <article class="project-item reveal">
           <div class="project-meta">
-            <div class="project-num">P-04 / PERSONAL PROJECT</div>
+            <div class="project-num">P-05 / PERSONAL PROJECT</div>
             <h2 class="project-title">HSSwitch</h2>
             <p class="project-subtitle"
                data-ko="스피커·헤드셋·마이크를 클릭 한 번, 단축키 한 번으로 전환하는 Windows 트레이 상주 프로그램. AI와의 페어 프로그래밍으로 기획부터 개발·배포까지 전 과정을 직접 진행."
@@ -235,9 +306,9 @@
               <li data-ko="PyInstaller onedir 빌드로 전환해 onefile 방식의 백신 충돌·로딩 오류 문제 해결" data-en="Switched to a PyInstaller onedir build to resolve antivirus conflicts and load errors from the onefile approach">PyInstaller onedir 빌드로 전환해 onefile 방식의 백신 충돌·로딩 오류 문제 해결</li>
             </ul>
 
-            <h4 data-ko="참고" data-en="Reference">참고</h4>
+            <h4 data-ko="저장소" data-en="Repository">저장소</h4>
             <ul>
-              <li><span class="value"><a href="https://github.com/thdgudtjr0415/HSSwitch" target="_blank" rel="noopener">GitHub ↗</a></span></li>
+              <li><a href="https://github.com/thdgudtjr0415/HSSwitch" target="_blank" rel="noopener">github.com/thdgudtjr0415/HSSwitch ↗</a></li>
             </ul>
           </div>
         </article>
@@ -253,7 +324,7 @@
       <span data-ko="모든 권리 보유" data-en="ALL RIGHTS RESERVED">모든 권리 보유</span>
     </div>
     <div>
-      <span data-ko="도면 A-03 / 프로젝트" data-en="DRAWING A-03 / PROJECTS">도면 A-03 / 프로젝트</span>
+      <span data-ko="A-02 / 프로젝트" data-en="A-02 / PROJECTS">A-02 / 프로젝트</span>
     </div>
   </footer>
 
